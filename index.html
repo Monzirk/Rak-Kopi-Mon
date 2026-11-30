@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rak kopi monnnnnn_</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm home-app, warm and personal, like the reference screen the owner shared.
+   IDEA: a household app home screen for one coffee shelf: hero card, two tiles, reminder-style rows.
+   PICTURE: espresso hero card with an ember glow showing the newest bean; rows with a fill tile per bag.
+   COLOUR and TYPE: warm paper ground, espresso card, terracotta links, olive and clay pills; DM Serif Display + system sans.
+   LAYOUT: single 720px column, sections with small labels and right-hand links, fixed bottom tab bar. */
+:root{color-scheme:light dark;--bg:light-dark(#f6efe8,#14100d);--card:light-dark(#fffbf7,#1e1814);--bd:light-dark(#ebe0d5,#30261f);--ink:light-dark(#231912,#f2e9e1);--mute:light-dark(#8a7c71,#a89a8e);
+--acc:light-dark(#b4532a,#e58a57);--hero:#2b201a;--ob:light-dark(#ecebd6,#2e2f1f);--ol:light-dark(#5b6328,#cdd394);--cb:light-dark(#f4e2d6,#3b271c);--cl:light-dark(#93401c,#f2aa82);
+--ab:light-dark(#fbe8c8,#3d2f17);--am:light-dark(#8a5a06,#f3c46b);--tile:light-dark(#f2e8de,#2a211b);--fill:light-dark(#cfae90,#6e4c37);--serif:"DM Serif Display",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+svg{width:22px;height:22px;flex:none}
+.app{max-width:720px;margin:0 auto;padding:28px 20px 150px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.lab{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0;display:flex;align-items:center;gap:8px}
+h1{font:400 clamp(34px,8vw,46px)/1.05 var(--serif);margin:6px 0 4px;text-wrap:balance}
+.upd{margin:0;font-size:14px;color:var(--mute)}
+.av{width:52px;height:52px;border-radius:50%;background:light-dark(#e3ebf5,#22303f);color:light-dark(#2f5f9a,#9cc2ee);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none;object-fit:cover;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--bd)}
+.hero{display:block;width:100%;border-radius:26px;padding:24px 26px 26px;color:#f6ede5;background:radial-gradient(circle at 88% 22%,rgba(176,88,52,.6),transparent 40%),var(--hero);box-shadow:0 14px 30px -18px rgba(40,20,10,.7)}
+.hero .lab{color:#d9c9bb}
+.big{font:400 clamp(30px,7vw,44px)/1.08 var(--serif);margin:12px 0 10px;text-wrap:balance}
+.big small{font-size:.55em;color:#d9c9bb;margin-left:6px}
+.hsub{display:flex;align-items:center;gap:8px;margin:0;font-size:19px;font-weight:600}
+.hmeta{margin:4px 0 0;color:#cdbcae;font-size:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:34px 4px 14px}
+.lnk{color:var(--acc);font-weight:600;font-size:17px;min-height:44px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card,.tile,.row{background:var(--card);border:1px solid var(--bd);border-radius:22px}
+.tile{padding:18px 20px;display:block;width:100%}
+.tile .th{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.tile .th svg{color:var(--acc)}
+.tile .n{font:400 44px/1 var(--serif);margin:16px 0 4px}.tile .n small{font:600 16px system-ui,sans-serif;color:var(--mute);margin-left:6px}
+.tile p{margin:0;color:var(--mute);font-size:15px}
+.list{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:auto 56px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;width:100%}
+.row.out{opacity:.55}
+.g{display:grid;line-height:1.2;min-width:58px}.g b{font-size:19px;white-space:nowrap}.g small{color:var(--mute);font-size:14px;white-space:nowrap}
+.ico{width:56px;height:56px;border-radius:16px;background:var(--tile);position:relative;overflow:hidden;display:grid;place-items:center}
+.ico i{position:absolute;left:0;right:0;bottom:0;background:var(--fill);transition:height .5s}
+.ico svg{position:relative;color:light-dark(#5a3a28,#f0dccb);width:26px;height:26px}
+.nm{display:grid;gap:2px}.nm b{font-size:17px;line-height:1.3}.nm small{color:var(--mute);font-size:14px}
+.g2{display:none}
+em{font-style:normal;font-weight:600}.st-sikit{color:var(--am)}.st-habis{color:var(--acc)}
+.pill{font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;display:inline-block}
+.p-filter,.p-omni{background:var(--ob);color:var(--ol)}.p-espresso{background:var(--cb);color:var(--cl)}
+.p-sikit{background:var(--ab);color:var(--am)}.p-habis{background:var(--cb);color:var(--cl)}.p-banyak,.p-x{background:var(--tile);color:var(--mute)}
+.empty{padding:22px;color:var(--mute);text-align:center}
+.ctr{display:grid;gap:10px;margin:18px 0 16px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--bd);background:var(--card);font-weight:600;font-size:15px;white-space:nowrap;flex:none}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select{font:16px system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;min-height:46px;width:100%}
+.srow{display:flex;gap:8px}.srow input{flex:1 1 auto}.srow select{width:auto;flex:0 0 auto;padding-right:8px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--bd);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:8px max(8px,calc((100vw - 720px)/2)) calc(10px + env(safe-area-inset-bottom))}
+.tab{display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--mute);min-height:56px;text-align:center}
+.tab span{display:grid;place-items:center;width:62px;height:34px;border-radius:999px}
+.tab[aria-current=page]{color:var(--acc)}.tab[aria-current=page] span{background:var(--cb)}
+.owner{display:none!important}.is-owner .owner{display:grid!important}.is-owner .dact.owner{display:flex!important}
+.pend{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:7;max-width:696px;margin:0 auto;background:var(--hero);color:#fff;border-radius:18px;padding:10px 12px 10px 16px;display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.pend.on{display:flex}.pend .msg{flex-basis:100%;margin:0;font-size:14px;color:#ffb9a0}.pend .msg:empty{display:none}
+.btn{min-height:44px;padding:0 16px;border-radius:14px;background:var(--tile);color:var(--ink);font-weight:600;font-size:15px;text-align:center}
+.btn.pri{background:var(--acc);color:#fff}.pend .btn{background:#3d2e25;color:#fff}.pend .btn.pri{background:var(--acc)}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(640px,100vw);max-height:92vh;border-radius:26px 26px 0 0;margin:auto auto 0}
+dialog::backdrop{background:rgba(25,14,8,.5)}
+.sheet{padding:10px 22px 26px}.grab{width:44px;height:5px;border-radius:9px;background:var(--bd);margin:4px auto 14px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.sheet h2,form.f h2{font:400 30px/1.1 var(--serif);margin:0 0 6px}
+.sheet .who{margin:0 0 16px;color:var(--mute)}
+.meter{height:12px;border-radius:9px;background:var(--tile);overflow:hidden}.meter i{display:block;height:100%;background:var(--fill)}
+.gl{margin:8px 0 16px}.gl b{font-size:20px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;padding:16px 18px;background:var(--card);border:1px solid var(--bd);border-radius:18px}
+dt{color:var(--mute)}dd{margin:0;font-weight:600}
+.notes{margin:14px 2px 0;font-family:var(--serif);font-size:19px;line-height:1.35}
+.dact{display:flex;gap:8px;margin-top:18px}.dact .btn{flex:1}
+form.f{padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form.f h2{grid-column:1/-1}
+form.f label{font-size:14px;font-weight:600;display:grid;gap:4px;color:var(--mute)}
+.full{grid-column:1/-1}
+.acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.acts .del{margin-right:auto;background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.scan{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;border:2px dashed var(--bd);border-radius:16px}
+.scan label.btn{display:inline-flex;align-items:center;cursor:pointer;color:#fff;background:var(--hero)}
+.scan p{margin:0;flex:1 1 200px;font-size:14px;color:var(--mute)}.scan.busy p{color:var(--ink);font-weight:600}
+.thumbs{display:flex;gap:6px;flex-basis:100%}.thumbs:empty{display:none}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lvl{position:absolute;left:0;bottom:0;height:5px;background:var(--acc)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.hp{width:104px;height:132px;border-radius:18px;object-fit:cover;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+.phb{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;margin:0 0 16px;display:block;background:var(--tile)}
+.seg{display:inline-flex;background:var(--tile);border-radius:999px;padding:3px;justify-self:start}
+.seg button{min-height:38px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute)}
+.seg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:14px}
+.cc{background:var(--card);border:1px solid var(--bd);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%}
+.cc.out{opacity:.55}
+.pic{aspect-ratio:1;background:var(--tile);display:grid;place-items:center;position:relative;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic>svg{width:42px;height:42px;color:var(--fill)}
+.pic .pill{position:absolute;top:8px;left:8px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.tx{padding:10px 12px 13px;display:grid;gap:2px}.tx b{font-size:15px;line-height:1.25}.tx small{color:var(--mute);font-size:13px}
+.fotof{display:flex;gap:12px;align-items:center}
+.pv{width:76px;height:76px;border-radius:16px;background:var(--tile);flex:none;display:grid;place-items:center;overflow:hidden;color:var(--fill)}
+.pv img{width:100%;height:100%;object-fit:cover}
+.bk{padding:18px 20px}.bk p{margin:0}.bk .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.bk label.btn{display:inline-flex;align-items:center;cursor:pointer}
+#bkMsg{margin-top:10px;font-size:14px;color:var(--mute)}#bkMsg:empty{display:none}
+@media(max-width:480px){.hp{width:84px;height:108px}}
+.foot{margin:30px 4px 0;font-size:13px;color:var(--mute)}
+@media(max-width:480px){.row{grid-template-columns:48px minmax(0,1fr) auto;gap:12px;padding:14px}.g{display:none}.g2{display:inline}.ico{width:48px;height:48px;border-radius:14px}form.f{grid-template-columns:minmax(0,1fr)}.tile{padding:16px}.tile .n{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.ico i{transition:none}}
+</style></head><body>
+<template id="shell">
+<div class="app">
+<header class="top"><div><p class="lab" id="date"></p><h1>Rak kopi monnnnnn_</h1><p class="upd" id="upd"></p></div><img class="av" alt="Profil monnnnnn_" src="data:image/jpeg;base64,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"></header>
+<section id="v-home">
+<button class="hero" id="hero" type="button"></button>
+<div class="sec"><p class="lab">Kegunaan</p><button class="lnk" data-go="semua" type="button">Semua</button></div>
+<div class="two" id="tiles"></div>
+<div class="sec"><p class="lab">Tinggal sikit</p><button class="lnk" data-go="semua" data-st="sikit" type="button">Lihat</button></div>
+<div class="list" id="low"></div>
+<div class="sec"><p class="lab">Baru masuk</p><button class="lnk" data-go="semua" type="button">Buka</button></div>
+<div class="list" id="fresh"></div>
+<div class="sec owner"><p class="lab">Sandaran data</p></div>
+<div class="card bk owner"><p>Simpan salinan senarai (.json) ke telefon, kemudian ke Google Drive. Gambar kekal dalam app; fail sandaran menyimpan rujukannya.</p>
+<div class="btns"><button class="btn pri" id="bkDl" type="button">Muat turun sandaran</button><button class="btn" id="bkCp" type="button">Salin JSON</button><label class="btn" for="bkIn">Pulihkan</label></div>
+<input id="bkIn" class="vh" type="file" accept=".json,application/json"><p id="bkMsg"></p></div>
+</section>
+<section id="v-list" hidden>
+<div class="ctr">
+<div class="seg" id="mode" role="group" aria-label="Paparan"><button type="button" data-m="katalog">Katalog</button><button type="button" data-m="senarai">Senarai</button></div>
+<div class="srow"><input id="q" type="search" placeholder="Cari nama, roaster, negara, nota rasa…" aria-label="Cari"><select id="sort" aria-label="Susun"><option value="baru">Terbaru</option><option value="baki">Baki terbanyak</option><option value="nama">Nama A–Z</option></select></div>
+<div class="chips" id="fs" role="group" aria-label="Status"></div>
+<div class="chips" id="fo" role="group" aria-label="Asal roaster"></div>
+</div>
+<div class="list" id="all"></div>
+</section>
+<p class="foot"><button class="lnk" id="loginBtn" type="button" style="font-size:15px">Log masuk pemilik</button><br>Anggaran cawan dikira pada 15 g secawan. "Tinggal sikit" bermaksud baki bawah 30% atau kurang 60 g.</p>
+</div>
+<div class="pend" id="pend"><span id="pendTxt"></span><span style="display:flex;gap:8px"><button class="btn" id="undo" type="button">Buat asal</button><button class="btn pri" id="pub" type="button">Terbitkan</button></span><p class="msg" id="pubMsg"></p></div>
+<nav class="tabs" aria-label="Menu">
+<button class="tab" data-go="utama" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></span>Utama</button>
+<button class="tab" data-go="filter" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-5 9H9z"/><path d="M9.5 15v2.5h5V15"/><path d="M6 20.5h12"/></svg></span>Filter</button>
+<button class="tab" data-go="espresso" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5v3M12 3.5v3"/></svg></span>Espresso</button>
+<button class="tab" data-go="semua" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span>Semua</button>
+<button class="tab owner" id="add" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Tambah</button>
+</nav>
+<dialog id="det"><div class="sheet"><div class="grab"></div><div id="detBody"></div>
+<div class="dact owner"><button class="btn" data-a="dose" type="button">−15 g</button><button class="btn" data-a="empty" type="button">Habis</button><button class="btn pri" data-a="edit" type="button">Edit</button></div>
+<div class="dact"><button class="btn" id="detClose" type="button">Tutup</button></div></div></dialog>
+<dialog id="ldlg"><form class="f" id="lfrm" method="dialog" style="grid-template-columns:minmax(0,1fr)"><h2>Log masuk pemilik</h2>
+<label>PIN<input id="lpin" type="password" inputmode="numeric" autocomplete="current-password" required></label><p id="lmsg" style="margin:0;color:var(--acc);font-size:14px"></p>
+<div class="acts"><button class="btn" type="button" id="lcancel">Batal</button><button class="btn pri" type="submit">Masuk</button></div></form></dialog>
+<dialog id="dlg"><form class="f" id="frm" method="dialog">
+<h2 id="dlgT">Tambah biji kopi</h2>
+<div class="scan full" id="scan"><label class="btn" for="img">Imbas gambar label</label><input id="img" class="vh" type="file" accept="image/*" multiple><p id="scanMsg">Ambil atau pilih 1–3 gambar beg / kad kopi. Butiran akan diisi automatik.</p><div class="thumbs" id="thumbs"></div></div>
+<div class="full fotof"><span class="pv" id="pv"></span><div style="display:grid;gap:6px"><span style="font-size:14px;font-weight:600;color:var(--mute)">Gambar katalog</span><span style="display:flex;gap:6px;flex-wrap:wrap"><label class="btn" for="fimg" style="display:inline-flex;align-items:center;cursor:pointer">Pilih gambar</label><button class="btn" type="button" id="frmRm">Buang</button></span></div><input id="fimg" class="vh" type="file" accept="image/*"></div>
+<label class="full">Nama kopi<input name="nama" required placeholder="cth. Ethiopia Guji Hambela"></label>
+<label>Roaster<input name="roaster" required></label>
+<label>Roaster dari<select name="jenis"><option value="tempatan">Tempatan</option><option value="luar">Luar negara</option></select></label>
+<label>Asal (negara/kawasan)<input name="asal"></label>
+<label>Proses<input name="proses" placeholder="Washed, Natural, Anaerobic…"></label>
+<label>Varietal<input name="varietal"></label>
+<label>Roast<select name="roast"><option>Light</option><option>Light-Medium</option><option>Medium</option><option>Medium-Dark</option><option>Dark</option></select></label>
+<label>Untuk<select name="untuk"><option value="filter">Filter</option><option value="espresso">Espresso</option><option value="omni">Filter &amp; Espresso (Omni)</option></select></label>
+<label>Tarikh roast<input name="tarikh" type="date"></label>
+<label>Berat asal (g)<input name="berat" type="number" min="0" step="1" inputmode="numeric" value="200"></label>
+<label>Baki sekarang (g)<input name="baki" type="number" min="0" step="1" inputmode="numeric" value="200"></label>
+<label class="full">Nota rasa<input name="nota" placeholder="cth. jasmine, peach, black tea"></label>
+<div class="acts"><button class="btn del" type="button" id="del">Padam</button><button class="btn" type="button" id="cancel">Batal</button><button class="btn pri" type="submit" id="save">Simpan</button></div>
+</form></dialog>
+</template>
+<div id="app"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={beans:[],updated:null},loaded=false;
+const SHELL=$('#shell').innerHTML;
+$('#app').innerHTML=SHELL;
+const DOSE=15,hist=[];
+let mode='katalog',scanOk=false,photoBlob=null,photoKeep='',view='utama',fs='all',fo='all',fu='all',q='',sort='baru',owner=false,dirty=0,editId=null,detId=null;
+const num=v=>Math.max(0,Math.round(+v||0));
+const pct=b=>b.berat>0?Math.min(1,num(b.baki)/b.berat):(b.baki>0?1:0);
+const stat=b=>num(b.baki)<=0?'habis':(pct(b)<.3||num(b.baki)<60)?'sikit':'banyak';
+const use=b=>b.untuk||(/omni/i.test(b.roast||'')?'omni':'');
+const UL={filter:'Filter',espresso:'Espresso',omni:'Omni'};
+const SL={banyak:'Masih banyak',sikit:'Tinggal sikit',habis:'Habis'};
+const fits=(b,u)=>u==='all'||use(b)===u||use(b)==='omni';
+const BEAN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.2" ry="8.6" transform="rotate(32 12 12)"/><path d="M8.6 6.6c3.2 2.6.4 7.6 6.6 10.8"/></svg>';
+const CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+const fmtD=d=>{const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'})};
+const age=d=>{const t=new Date(d);if(isNaN(t))return null;const n=Math.floor((Date.now()-t)/864e5);return n<0?null:n};
+const order=B=>B.map((b,i)=>[b,i]).sort((x,y)=>String(y[0].tarikh||'').localeCompare(x[0].tarikh||'')||y[1]-x[1]).map(x=>x[0]);
+try{const m=localStorage.getItem('rak-kopi-mode');if(m==='senarai'||m==='katalog')mode=m}catch(e){}
+const DATA=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+const pic=b=>!b?'':typeof b.img==='string'&&(DATA.test(b.img)||/^\/img\/[\w-]+$/.test(b.img))?b.img:'';
+async function api(path,opt={}){const r=await fetch(path,{credentials:'same-origin',...opt});let d=null;try{d=await r.json()}catch(_){}
+if(!r.ok){const e=new Error(d&&d.error||'Ralat '+r.status);e.status=r.status;throw e}return d}
+const jpost=(path,body,method='POST')=>api(path,{method,headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+const b64=b=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(b)});
+async function toData(src,max=640,q=.76){const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+async function blobData(b){const u=URL.createObjectURL(b);try{return await toData(u)}finally{URL.revokeObjectURL(u)}}
+const pill=(c,t)=>`<span class="pill p-${c}">${esc(t)}</span>`;
+function row(b){const s=stat(b),p=Math.round(pct(b)*100),u=use(b);
+return `<button class="row ${s==='habis'?'out':''}" data-id="${esc(b.id)}" type="button"><span class="g"><b>${num(b.baki)} g</b><small>${b.berat?'daripada '+num(b.berat)+' g':''}</small></span>${pic(b)?`<span class="ico" role="img" aria-label="Baki ${p}%"><img src="${esc(pic(b))}" alt="" loading="lazy"><span class="lvl" style="width:${p}%"></span></span>`:`<span class="ico" role="img" aria-label="Baki ${p}%"><i style="height:${p}%"></i>${BEAN}</span>`}<span class="nm"><b>${esc(b.nama)}</b><small>${esc(b.roaster)}<span class="g2"> · ${num(b.baki)} g</span>${s!=='banyak'?` · <em class="st-${s}">${SL[s]}</em>`:''}</small></span>${u?pill(u,UL[u]):''}</button>`}
+function card(b){const s=stat(b),p=Math.round(pct(b)*100),u=use(b);
+return `<button class="cc ${s==='habis'?'out':''}" data-id="${esc(b.id)}" type="button"><span class="pic">${pic(b)?`<img src="${esc(pic(b))}" alt="" loading="lazy">`:BEAN}${u?pill(u,UL[u]):''}<span class="lvl" style="width:${p}%"></span></span><span class="tx"><b>${esc(b.nama)}</b><small>${esc(b.roaster)}</small><small>${num(b.baki)} g${s!=='banyak'?` · <em class="st-${s}">${SL[s]}</em>`:''}</small></span></button>`}
+function chips(el,opts,cur,set){el.innerHTML=opts.map(([v,l])=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(b){set(b.dataset.v);render()}}}
+function render(){
+const B=S.beans,av=B.filter(b=>stat(b)!=='habis');
+$('#date').textContent=new Date().toLocaleDateString('ms-MY',{weekday:'short',day:'numeric',month:'short'});
+$('#upd').textContent=!loaded?'Memuatkan…':S.updated?'Dikemaskini '+fmtD(S.updated)+', '+new Date(S.updated).toLocaleTimeString('ms-MY',{hour:'numeric',minute:'2-digit'}):'Belum dikemaskini lagi.';
+document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===view)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+$('#v-home').hidden=view!=='utama';$('#v-list').hidden=view==='utama';
+const h1=document.querySelector('h1');h1.textContent=view==='filter'?'Untuk filter':view==='espresso'?'Untuk espresso':view==='semua'?'Semua biji':'Rak kopi monnnnnn_';
+if(view==='utama'){
+const top=order(av)[0],hero=$('#hero');
+if(top){const d=age(top.tarikh),s=stat(top);hero.dataset.id=top.id;
+hero.innerHTML=`<span><p class="lab">${CLOCK}${d!=null?'Paling segar':'Baru masuk'}</p><p class="big">${esc(top.nama)}</p><p class="hsub">${BEAN}${esc(top.roaster)}</p><p class="hmeta">${esc([top.asal,d!=null?'roast '+d+' hari lepas':'',num(top.baki)+' g lagi',SL[s]].filter(Boolean).join(' · '))}</p></span>${pic(top)?`<img class="hp" src="${esc(pic(top))}" alt="">`:''}`}
+else{delete hero.dataset.id;hero.innerHTML=`<p class="lab">${CLOCK}Status rak</p><p class="big">${B.length?'Semua dah habis':'Rak masih kosong'}</p><p class="hmeta">${owner?'Tekan Tambah di bawah untuk masukkan biji kopi.':'Datang semula nanti untuk stok baru.'}</p>`}
+$('#tiles').innerHTML=[['filter','Filter','<path d="M4 6h16l-5 9H9z"/><path d="M9.5 15v2.5h5V15"/><path d="M6 20.5h12"/>'],['espresso','Espresso','<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5v3M12 3.5v3"/>']].map(([k,l,ic])=>{const L=av.filter(b=>fits(b,k)),g=L.reduce((a,b)=>a+num(b.baki),0);
+return `<button class="tile" data-go="${k}" type="button"><span class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}</span><p class="n">${L.length}<small>jenis</small></p><p>${L.length?g+' g · ~'+Math.floor(g/DOSE)+' cawan':'Tiada stok'}</p></button>`}).join('');
+const low=av.filter(b=>stat(b)==='sikit');
+$('#low').innerHTML=low.length?low.map(row).join(''):`<div class="card empty">${av.length?'Semua stok masih banyak.':'Tiada stok buat masa ini.'}</div>`;
+const fr=order(av).slice(1,5);
+$('#fresh').innerHTML=fr.length?fr.map(row).join(''):`<div class="card empty">Tiada lagi.</div>`;
+}else{
+chips($('#fs'),[['all','Semua status'],['banyak','Banyak'],['sikit','Sikit'],['habis','Habis']],fs,v=>fs=v);
+chips($('#fo'),[['all','Semua roaster'],['tempatan','Tempatan'],['luar','Luar negara']],fo,v=>fo=v);
+const ql=q.toLowerCase();
+let L=B.filter(b=>fits(b,fu)&&(fs==='all'||stat(b)===fs)&&(fo==='all'||b.jenis===fo)&&(!ql||[b.nama,b.roaster,b.asal,b.proses,b.varietal,b.nota,UL[use(b)]].join(' ').toLowerCase().includes(ql)));
+L=sort==='baru'?order(L):L.slice().sort((a,b)=>sort==='nama'?String(a.nama).localeCompare(b.nama):num(b.baki)-num(a.baki));
+L.sort((a,b)=>(stat(a)==='habis')-(stat(b)==='habis'));
+document.querySelectorAll('#mode [data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode));
+$('#all').className=mode==='katalog'&&L.length?'cat':'list';
+$('#all').innerHTML=L.length?L.map(mode==='katalog'?card:row).join(''):`<div class="card empty">${B.length?'Tiada padanan. Cuba tapisan lain.':'Rak masih kosong.'}</div>`}
+if($('#det').open)detail();
+}
+function detail(){const b=S.beans.find(x=>x.id===detId);if(!b){$('#det').close();return}
+const s=stat(b),u=use(b),p=Math.round(pct(b)*100),d=age(b.tarikh);
+const rows=[['Proses',b.proses],['Varietal',b.varietal],['Roast',b.roast],['Asal',b.asal],['Roaster dari',b.jenis==='luar'?'Luar negara':'Tempatan'],['Tarikh roast',b.tarikh?fmtD(b.tarikh)+(d!=null?' ('+d+' hari)':''):'']].filter(r=>r[1]);
+$('#detBody').innerHTML=`${pic(b)?`<img class="phb" src="${esc(pic(b))}" alt="Gambar ${esc(b.nama)}">`:''}<p class="pills">${u?pill(u,u==='omni'?'Filter & Espresso':UL[u]):''}${pill(s,SL[s])}</p><h2>${esc(b.nama)}</h2><p class="who">${esc(b.roaster)}</p>
+<div class="meter" role="img" aria-label="Baki ${p}%"><i style="width:${p}%"></i></div><p class="gl"><b>${num(b.baki)} g</b>${b.berat?' daripada '+num(b.berat)+' g':''}${s!=='habis'?' · ~'+Math.floor(num(b.baki)/DOSE)+' cawan':''}</p>
+<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${b.nota?`<p class="notes">${esc(b.nota)}</p>`:''}`;
+document.querySelectorAll('#det [data-a]').forEach(x=>x.disabled=x.dataset.a!=='edit'&&s==='habis');}
+function openDet(id){detId=id;detail();$('#det').showModal()}
+function go(v,st){view=v;fu=(v==='filter'||v==='espresso')?v:'all';if(st)fs=st;else if(v!=='semua')fs='all';
+try{if(location.hash.slice(1)!==v)location.hash=v}catch(e){}render();scrollTo(0,0)}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['utama','filter','espresso','semua'].includes(h)&&h!==view)go(h)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,g.dataset.st);return}
+const r=e.target.closest('[data-id]');if(r&&!r.closest('dialog'))openDet(r.dataset.id)});
+function pendUI(){$('#pend').classList.toggle('on',owner&&dirty>0);$('#pendTxt').textContent=dirty+' perubahan belum diterbitkan';
+try{dirty?localStorage.setItem('rak-kopi-draft',JSON.stringify({base:S.updated,beans:S.beans})):localStorage.removeItem('rak-kopi-draft')}catch(e){}}
+function change(fn){hist.push(JSON.stringify(S.beans));fn();dirty++;render();pendUI()}
+$('#mode').onclick=e=>{const t=e.target.closest('[data-m]');if(!t)return;mode=t.dataset.m;try{localStorage.setItem('rak-kopi-mode',mode)}catch(_){}render()};
+function setPv(u){$('#pv').innerHTML=u?`<img src="${esc(u)}" alt="">`:BEAN}
+let pvUrl='';function setBlob(b){photoBlob=b;if(pvUrl)URL.revokeObjectURL(pvUrl);pvUrl=b?URL.createObjectURL(b):'';setPv(pvUrl||photoKeep)}
+$('#fimg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{setBlob(await shrink(f,1200))}catch(_){$('#scanMsg').textContent='Gambar tidak dapat dibuka.'}};
+$('#frmRm').onclick=()=>{photoKeep='';setBlob(null)};
+function bk(){return JSON.stringify({app:'rak-kopi',versi:1,dieksport:new Date().toISOString(),updated:S.updated,beans:S.beans},null,1)}
+const bkMsg=t=>$('#bkMsg').textContent=t;
+$('#bkDl').onclick=()=>{const u=URL.createObjectURL(new Blob([bk()],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='rak-kopi-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);bkMsg('Sandaran dimuat turun. Simpan fail itu ke Google Drive.')};
+$('#bkCp').onclick=async()=>{try{await navigator.clipboard.writeText(bk());bkMsg('JSON disalin. Tampal dalam nota atau Google Docs.')}catch(e){bkMsg('Tidak dapat menyalin di sini.')}};
+$('#bkIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+try{const d=JSON.parse(await f.text()),A=Array.isArray(d)?d:d&&d.beans;if(!Array.isArray(A))throw 0;
+const K=['id','nama','roaster','jenis','asal','proses','varietal','roast','untuk','tarikh','berat','baki','nota','img'];
+const nb=A.filter(x=>x&&typeof x==='object'&&x.nama).map((x,i)=>{const o={};K.forEach(k=>{if(x[k]!=null)o[k]=(k==='berat'||k==='baki')?num(x[k]):String(x[k])});if(o.img&&!pic(o))delete o.img;o.id=o.id||'r'+Date.now().toString(36)+i;return o});
+if(!nb.length)throw 0;change(()=>S.beans=nb);bkMsg(nb.length+' biji dipulihkan. Tekan Terbitkan untuk simpan.')}catch(_){bkMsg('Fail ini bukan sandaran Rak Kopi yang sah.')}};
+$('#q').oninput=e=>{q=e.target.value;render()};
+$('#sort').onchange=e=>{sort=e.target.value;render()};
+$('#detClose').onclick=()=>$('#det').close();
+$('#det').addEventListener('click',e=>{if(e.target===$('#det')){$('#det').close();return}const t=e.target.closest('[data-a]');if(!t||!owner)return;const b=S.beans.find(x=>x.id===detId);if(!b)return;
+if(t.dataset.a==='dose')change(()=>b.baki=Math.max(0,num(b.baki)-DOSE));
+else if(t.dataset.a==='empty')change(()=>b.baki=0);
+else{$('#det').close();openDlg(b)}});
+const dlg=$('#dlg'),frm=$('#frm');let delArm=false;
+function openDlg(b){editId=b?b.id:null;frm.reset();delArm=false;$('#del').textContent='Padam';$('#del').style.display=b?'':'none';$('#dlgT').textContent=b?'Edit biji kopi':'Tambah biji kopi';
+if(b){for(const k of['nama','roaster','jenis','asal','proses','varietal','roast','tarikh','berat','baki','nota'])if(frm.elements[k])frm.elements[k].value=b[k]??'';frm.elements.untuk.value=use(b)||'filter'}
+photoKeep=pic(b);setBlob(null);$('#save').disabled=false;$('#save').textContent='Simpan';
+$('#thumbs').innerHTML='';$('#scanMsg').textContent='Ambil atau pilih 1–3 gambar beg / kad kopi. Butiran akan diisi automatik.';dlg.showModal()}
+const ROASTS=['Light','Light-Medium','Medium','Medium-Dark','Dark'];
+async function shrink(file,max=1600){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(b=>ok(b||file),'image/jpeg',.85))}finally{URL.revokeObjectURL(url)}}
+function fillForm(r){if(!r||typeof r!=='object')throw new Error('jawapan tidak sah');let n=0;const E=frm.elements;
+for(const k of['nama','roaster','asal','proses','varietal','nota']){const v=r[k];if(typeof v==='string'&&v.trim()){E[k].value=v.trim();n++}}
+if(r.jenis==='luar'||r.jenis==='tempatan'){E.jenis.value=r.jenis;n++}
+if(['filter','espresso','omni'].includes(r.untuk)){E.untuk.value=r.untuk;n++}else if(/omni/i.test(r.roast||'')){E.untuk.value='omni';n++}
+const ro=ROASTS.find(x=>x.toLowerCase()===String(r.roast||'').toLowerCase());if(ro){E.roast.value=ro;n++}
+if(/^\d{4}-\d{2}-\d{2}$/.test(r.tarikh||'')){E.tarikh.value=r.tarikh;n++}
+const w=num(r.berat);if(w>0){E.berat.value=w;if(!editId)E.baki.value=w;n++}return n}
+$('#img').onchange=async e=>{const files=[...e.target.files].slice(0,3);e.target.value='';if(!files.length)return;
+const m=$('#scanMsg'),sc=$('#scan');if(!scanOk){m.textContent='Imbasan belum disediakan pada pelayan.';return}
+sc.classList.add('busy');m.textContent='Sedang membaca gambar…';$('#thumbs').innerHTML='';
+try{const blobs=await Promise.all(files.map(shrink));
+for(const b of blobs){const i=new Image();i.alt='';i.src=URL.createObjectURL(b);$('#thumbs').append(i)}
+if(!photoBlob&&!photoKeep)setBlob(blobs[0]);
+const n=fillForm(await jpost('/api/scan',{images:await Promise.all(blobs.map(b64))}));
+m.textContent=n?n+' butiran diisi. Semak dan betulkan jika perlu, kemudian tekan Simpan.':'Tiada butiran yang dapat dibaca. Cuba gambar yang lebih jelas.'}
+catch(err){m.textContent=err&&err.status===401?'Sesi tamat. Log masuk semula.':err&&err.status===429?'Terlalu banyak cubaan. Cuba lagi sebentar.':'Tak dapat baca gambar: '+String(err&&err.message||err)}
+finally{sc.classList.remove('busy')}};
+$('#add').onclick=()=>openDlg(null);
+$('#cancel').onclick=()=>dlg.close();
+frm.onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(frm));f.berat=num(f.berat);f.baki=num(f.baki);if(f.berat&&f.baki>f.berat)f.berat=f.baki;
+const sv=$('#save'),o=editId?S.beans.find(x=>x.id===editId):null;
+if(photoBlob){sv.disabled=true;sv.textContent='Menyimpan gambar…';try{f.img=await blobData(photoBlob)}catch(err){sv.disabled=false;sv.textContent='Simpan';$('#scanMsg').textContent='Gambar tidak dapat diproses.';return}}
+else if(photoKeep)f.img=photoKeep;
+if(o&&!f.img)delete o.img;
+change(()=>{if(editId){Object.assign(S.beans.find(x=>x.id===editId),f)}else S.beans.push({id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),...f})});dlg.close()};
+$('#del').onclick=()=>{if(!delArm){delArm=true;$('#del').textContent='Tekan lagi untuk padam';return}change(()=>S.beans=S.beans.filter(x=>x.id!==editId));dlg.close()};
+$('#undo').onclick=()=>{if(!hist.length)return;S.beans=JSON.parse(hist.pop());dirty=Math.max(0,dirty-1);render();pendUI()};
+$('#pub').onclick=async()=>{const b=$('#pub'),m=$('#pubMsg');b.disabled=true;m.textContent='';
+try{const need=S.beans.filter(x=>typeof x.img==='string'&&x.img.startsWith('data:'));let n=0;
+for(const x of need){b.textContent='Muat naik gambar '+(++n)+'/'+need.length+'…';const blob=await (await fetch(x.img)).blob();
+const r=await api('/api/img',{method:'POST',headers:{'content-type':blob.type||'image/jpeg'},body:blob});x.img=r.url}
+b.textContent='Menyimpan…';const r=await jpost('/api/state',{beans:S.beans,base:S.updated},'PUT');
+S.updated=r.updated;dirty=0;hist.length=0;try{localStorage.removeItem('rak-kopi-draft')}catch(e){}
+render();pendUI()}
+catch(err){m.textContent=err.status===409?'Ada kemaskini dari peranti lain. Muat semula halaman dahulu.':err.status===401?'Sesi tamat. Log masuk semula.':'Gagal simpan: '+err.message;pendUI()}
+finally{b.disabled=false;b.textContent='Terbitkan'}};
+{const h=location.hash.slice(1);if(['filter','espresso','semua'].includes(h)){view=h;fu=(h==='semua')?'all':h}}
+render();
+function setOwner(v){owner=v;document.body.classList.toggle('is-owner',owner);$('#loginBtn').textContent=owner?'Log keluar':'Log masuk pemilik';$('#scan').style.display=scanOk?'':'none'}
+async function loadMe(){try{const me=await api('/api/me');scanOk=!!me.scan;setOwner(!!me.owner)}catch(e){setOwner(false)}}
+const ldlg=$('#ldlg');
+$('#loginBtn').onclick=async()=>{if(owner){try{await api('/api/logout',{method:'POST'})}catch(e){}setOwner(false);render();pendUI();return}$('#lmsg').textContent='';$('#lpin').value='';ldlg.showModal()};
+$('#lcancel').onclick=()=>ldlg.close();
+$('#lfrm').onsubmit=async e=>{e.preventDefault();const m=$('#lmsg');m.textContent='Menyemak…';
+try{await jpost('/api/login',{pin:$('#lpin').value});await loadMe();ldlg.close();restoreDraft();render();pendUI()}
+catch(err){m.textContent=err.status===429?'Terlalu banyak cubaan. Cuba lagi dalam 15 minit.':'PIN salah.'}};
+function restoreDraft(){if(!owner)return;try{const d=JSON.parse(localStorage.getItem('rak-kopi-draft')||'null');if(d&&d.base===S.updated&&Array.isArray(d.beans)&&JSON.stringify(d.beans)!==JSON.stringify(S.beans)){hist.push(JSON.stringify(S.beans));S.beans=d.beans;dirty=1}}catch(e){}}
+(async()=>{try{const [st]=await Promise.all([api('/api/state'),loadMe()]);S={beans:Array.isArray(st.beans)?st.beans:[],updated:st.updated||null}}catch(e){$('#upd').textContent='Tidak dapat memuatkan data. Cuba muat semula.'}
+loaded=true;restoreDraft();render();pendUI()})();
+}
+</script>
+</body></html>

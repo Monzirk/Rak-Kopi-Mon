@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "rak-kopi",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  // KV dicipta automatik semasa deploy pertama (tiada "id" diperlukan)
+  "kv_namespaces": [{ "binding": "KV" }],
+  "vars": {
+    "SCAN_MODEL": "claude-sonnet-5-5"
+  },
+  "observability": { "enabled": true }
+}
